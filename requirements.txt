@@ -1,0 +1,4 @@
+google-genai>=1.0
+pillow>=10.0
+google-cloud-bigquery>=3.20
+qrcode[pil]>=7.4

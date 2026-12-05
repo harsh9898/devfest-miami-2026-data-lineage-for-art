@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+# Your secrets and local settings
+.env
+# Generated images and the lineage log (your own runs)
+lineage_store/
+lineage_rehearsal/
+# Your own source photos stay out of the public repo unless you choose to share them
+assets/*.jpg
+assets/*.jpeg
+assets/*.png
+assets/*.heic
+.DS_Store
+assets/*.webp
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+# Local QR images you make with tools/make_qr.py
+*_qr.png

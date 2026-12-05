@@ -1,0 +1,33 @@
+name: Smoke test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-demo:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install packages
+        run: pip install -r requirements.txt
+      - name: Check the scripts compile
+        run: python -m py_compile lineage_demo.py guided_demo.py tools/make_qr.py
+      - name: Run all seven steps offline (no API key, no cost)
+        env:
+          DEMO_OWNER: CI Runner
+          LINEAGE_STORE: ci_store
+        run: |
+          python -c "from PIL import Image; Image.new('RGB', (64, 64), (230, 120, 90)).save('assets/my_photo.jpg')"
+          printf '\n\n\n\n\n\n\n' | python guided_demo.py --offline --skip-bq --no-open
+          python lineage_demo.py trace last-remix
+          python lineage_demo.py verify last-remix
